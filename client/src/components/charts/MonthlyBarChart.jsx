@@ -62,8 +62,8 @@ function MonthlyBarChart({ data = [], height = 300 }) {
             tick={{ fill: '#64748b', fontSize: 12 }}
             axisLine={false}
             tickLine={false}
-            width={60}
-            tickFormatter={(v) => (v >= 1000 ? `${(v / 1000).toFixed(1)}k` : `${v}`)}
+            width={68}
+            tickFormatter={(v) => (v >= 1000 ? `₹${(v / 1000).toFixed(1)}k` : `₹${v}`)}
           />
           <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(79, 70, 229, 0.05)' }} />
           <Legend iconType="circle" wrapperStyle={{ fontSize: 12, paddingTop: 10 }} />

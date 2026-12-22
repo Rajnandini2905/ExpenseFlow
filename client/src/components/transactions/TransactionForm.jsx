@@ -197,19 +197,32 @@ function TransactionForm({
 
         <div className="col-md-5">
           <label htmlFor="tx-amount" className="ef-label">
-            Amount
+            Amount (₹)
           </label>
-          <input
-            id="tx-amount"
-            name="amount"
-            type="number"
-            step="0.01"
-            min="0.01"
-            className={`form-control ef-input ${errors.amount ? 'is-invalid' : ''}`}
-            placeholder="0.00"
-            value={form.amount}
-            onChange={handleChange}
-          />
+          <div className="input-group">
+            <span
+              className="input-group-text fw-semibold text-navy"
+              style={{
+                backgroundColor: 'var(--ef-surface-alt)',
+                borderColor: 'var(--ef-border)',
+                borderTopLeftRadius: 'var(--ef-radius-sm)',
+                borderBottomLeftRadius: 'var(--ef-radius-sm)',
+              }}
+            >
+              ₹
+            </span>
+            <input
+              id="tx-amount"
+              name="amount"
+              type="number"
+              step="0.01"
+              min="0.01"
+              className={`form-control ef-input ${errors.amount ? 'is-invalid' : ''}`}
+              placeholder="0.00"
+              value={form.amount}
+              onChange={handleChange}
+            />
+          </div>
           {errors.amount && <div className="invalid-feedback d-block">{errors.amount}</div>}
         </div>
 

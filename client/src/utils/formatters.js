@@ -18,7 +18,7 @@ export function savePreferences(prefs) {
 
 export function formatCurrency(amount, currencyCode) {
   const prefs = getPreferences();
-  const code = currencyCode || prefs.currency || 'USD';
+  const code = currencyCode || prefs.currency || 'INR';
   const match = CURRENCY_OPTIONS.find((item) => item.code === code) || CURRENCY_OPTIONS[0];
   const numeric = Number.isFinite(Number(amount)) ? Number(amount) : 0;
 

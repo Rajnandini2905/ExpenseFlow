@@ -23,8 +23,8 @@ export const PAYMENT_METHODS = [
 ];
 
 export const CURRENCY_OPTIONS = [
-  { code: 'USD', label: 'US Dollar ($)', locale: 'en-US' },
   { code: 'INR', label: 'Indian Rupee (₹)', locale: 'en-IN' },
+  { code: 'USD', label: 'US Dollar ($)', locale: 'en-US' },
   { code: 'EUR', label: 'Euro (€)', locale: 'de-DE' },
   { code: 'GBP', label: 'British Pound (£)', locale: 'en-GB' },
 ];
@@ -45,7 +45,7 @@ export const CATEGORY_COLORS = {
 export const SETTINGS_STORAGE_KEY = 'expenseflow_preferences';
 
 export const DEFAULT_PREFERENCES = {
-  currency: 'USD',
+  currency: 'INR',
   defaultPageSize: 10,
   defaultSort: 'latest',
 };

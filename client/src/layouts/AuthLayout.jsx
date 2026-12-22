@@ -29,7 +29,7 @@ function AuthLayout({ title, subtitle, children }) {
 
         <div className="my-auto py-4">
           <h2 className="fw-bold display-6 mb-3" style={{ lineHeight: 1.2 }}>
-            Clarity for every dollar you earn and spend.
+            Clarity for every rupee you earn and spend.
           </h2>
           <p className="mb-4" style={{ color: '#cbd5e1', maxWidth: 400 }}>
             ExpenseFlow brings transactions, balance tracking, and spending analytics together in one clean workspace.
