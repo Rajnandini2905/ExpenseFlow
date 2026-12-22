@@ -299,6 +299,10 @@ Verified clean with Vite 6 (`2091 modules transformed`, code-split into `index`,
 
 ![ExpenseFlow Landing Page](./docs/screenshots/landing.jpg)
 
+### Login Page
+
+![ExpenseFlow Login Page](./docs/screenshots/login.jpg)
+
 ### Dashboard (Live MongoDB Atlas Data in INR `₹`)
 
 ![ExpenseFlow Dashboard](./docs/screenshots/dashboard.jpg)
