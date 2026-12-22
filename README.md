@@ -280,7 +280,6 @@ Covered suites:
 - `tests/dashboard.test.js` (4 tests) — summary balance calculation (`income − expenses`), 12-month series, category percentages & highest category, invalid month/year (`400`).
 - `tests/dbError.test.js` (2 tests) — unreachable DB (`503`), malformed JSON (`400`), unknown route (`404`).
 
-> **Note:** Automated tests mock Mongoose model boundaries so they can run offline without a live MongoDB connection. After connecting your MongoDB Atlas URI, run a live end-to-end manual verification of all workflows against the real database.
 
 ### Frontend Production Build
 
@@ -307,7 +306,6 @@ Verified clean with Vite 6 (`2091 modules transformed`, code-split into `index`,
 
 ![ExpenseFlow Dashboard](./docs/screenshots/dashboard.jpg)
 
-*(You can add additional captures such as Transactions, Analytics, and Profile inside `docs/screenshots/` and link them here.)*
 
 ---
 
