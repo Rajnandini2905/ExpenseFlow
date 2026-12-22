@@ -26,7 +26,7 @@ Tracking everyday income and expenses manually in notebooks or spreadsheets is e
 - **Search & Filtering:** Debounced title search (regex-escaped), filter by type, category, and date range (`startDate <= endDate` validated), sort by latest/oldest, and pagination.
 - **Financial Analytics:** Year selector, annual KPIs including Highest Spending/Income Category and Total Savings, monthly comparison bar chart, spending trends & savings area chart, category breakdown pie chart, and 12-month summary table.
 - **User Profile:** View account summary, update full name, view read-only email, securely change password (verifies current password via bcrypt), and log out with confirmation.
-- **Settings:** Browser-persisted display preferences (currency format, default page size, default sort order) and security overview.
+- **Settings:** Browser-persisted display preferences (defaults to **Indian Rupee `₹` / `INR`** with `en-IN` formatting; switchable to `USD`, `EUR`, or `GBP`), default page size, default sort order, and security overview.
 
 ---
 
@@ -81,6 +81,7 @@ ExpenseFlow/
 │       ├── main.jsx
 │       └── index.css
 ├── server/
+│   ├── config/                      # db.js (MongoDB Atlas connection + SRV DNS fallback)
 │   ├── controllers/                 # authController, userController, transactionController, dashboardController
 │   ├── middleware/                  # auth, csrf, validate, rateLimiter, errorHandler
 │   ├── models/                      # User, Transaction
@@ -180,7 +181,7 @@ ExpenseFlow/
 
 ```bash
 # 1. Clone the repository
-git clone <your-repo-url>
+git clone https://github.com/Rajnandini2905/ExpenseFlow.git
 cd ExpenseFlow
 
 # 2. Install backend dependencies
@@ -222,18 +223,16 @@ COOKIE_SECURE=false
 VITE_API_URL=/api
 ```
 
-### Connecting MongoDB Atlas (Manual Step)
+### Connecting MongoDB Atlas
 
-> **Important:** MongoDB Atlas was intentionally **not** connected automatically during development.
-
-To connect your online cluster:
+`server/config/db.js` and `server/server.js` are already wired to connect via `process.env.MONGO_URI` before starting the HTTP server.
 
 1. Paste your MongoDB Atlas SRV connection string into `server/.env`:
    ```env
    MONGO_URI=mongodb+srv://<username>:<password>@<cluster-url>/expenseflow?retryWrites=true&w=majority
    ```
-2. Whitelist your IP address (or deploy host IPs) in MongoDB Atlas Network Access.
-3. Update `server/server.js` to call `mongoose.connect(process.env.MONGO_URI)` before `app.listen(PORT, ...)` and handle connection errors cleanly.
+2. In **MongoDB Atlas → Security → Database & Network Access → IP Access List**, add your current public IP address (if your Wi-Fi/hotspot IP changes later, Atlas returns `SSL alert number 80` until the new IP is allowed).
+3. If your local ISP/router DNS blocks `_mongodb._tcp` SRV queries (`querySrv ECONNREFUSED`), `server/config/db.js` automatically retries once using public DNS resolvers (`8.8.8.8, 1.1.1.1`, configurable via `DNS_SERVERS`). Alternatively, use Atlas's standard `mongodb://` URI.
 
 ---
 
@@ -294,30 +293,39 @@ Verified clean with Vite 6 (`2091 modules transformed`, code-split into `index`,
 
 ---
 
-## Screenshots
+## Screenshots & Demo
 
-_Add real application screenshots here after connecting MongoDB Atlas and capturing the running UI (Landing, Login, Dashboard, Transactions, Analytics, Profile). Do not add fabricated screenshots._
+Add real screenshots captured from your running app (e.g., inside `docs/screenshots/`) and update the links below. *(Do not commit screenshots showing passwords, `.env` values, or private credentials.)*
+
+| View | Preview |
+| --- | --- |
+| Landing Page | _Add `docs/screenshots/landing.png`_ |
+| Login / Register | _Add `docs/screenshots/auth.png`_ |
+| Dashboard (INR `₹`) | _Add `docs/screenshots/dashboard.png`_ |
+| Transactions (Search & Filters) | _Add `docs/screenshots/transactions.png`_ |
+| Analytics (Recharts) | _Add `docs/screenshots/analytics.png`_ |
+| User Profile & Settings | _Add `docs/screenshots/profile.png`_ |
 
 ---
 
 ## Known Limitations
 
-- **MongoDB Atlas connection pending:** `server/server.js` does not yet invoke `mongoose.connect(process.env.MONGO_URI)` because MongoDB Atlas was intentionally left unconnected for manual setup.
-- **Mocked DB tests:** Current Jest suites verify routing, validation, security, ownership scoping, calculations, and error handling against mocked Mongoose model boundaries; real MongoDB aggregation/index execution must be verified after connecting Atlas.
-- **Display preferences are browser-local:** Settings (currency display format, default sort, page size) are stored in `localStorage` and do not convert stored numeric amounts across currencies.
+- **Mocked DB automated tests:** Current Jest suites verify routing, validation, security, ownership scoping, calculations, and error handling against mocked Mongoose model boundaries so they can run offline. Re-verify end-to-end flows whenever schema/aggregation changes are made against a live Atlas cluster.
+- **Dynamic IP allowlisting on Atlas:** Home/hotspot networks that rotate public IPs require updating MongoDB Atlas **IP Access List** (otherwise Atlas closes TLS handshakes with `SSL alert number 80`).
+- **Display preferences are browser-local:** Settings (currency display format, default sort, page size) are stored in `localStorage` and default to `INR (₹)`; changing currency updates formatting only and does not convert stored numeric amounts.
 - **No password reset via email:** Password changes require the authenticated user's current password.
 - **Deployment notes:** For cross-origin production deployments (e.g., Vercel frontend + Render/Railway backend), set `CLIENT_URL` to your frontend HTTPS origin, `COOKIE_SAME_SITE=none`, `COOKIE_SECURE=true`, and `VITE_API_URL=https://<your-api-domain>/api`.
 
 ---
 
-## Code0 VS Code Usage Documentation
+## Code0 Usage Experience
 
-See [CODE0_LOG.md](./CODE0_LOG.md) to record your five genuine Code0 VS Code activities:
+ExpenseFlow requires documenting **3–5 specific development activities** using the Code0 VS Code extension. Full structured entries are tracked in [CODE0_LOG.md](./CODE0_LOG.md).
 
-1. React component generation
-2. Express API development
-3. MongoDB model development
-4. Debugging and validation
-5. Code review and optimization
+> **Important:** No Code0 usage history has been fabricated. Populate each entry below and in `CODE0_LOG.md` with your actual prompts, Code0 suggestions, independent verifications, and final outcomes.
 
-> **Note:** No Code0 usage history has been fabricated. Populate each entry with your actual prompts, Code0 suggestions, independent verifications, and final outcomes.
+1. **React component generation** — _Record actual task, prompt, suggestion, verification, and outcome in `CODE0_LOG.md`._
+2. **Express API development** — _Record actual task, prompt, suggestion, verification, and outcome in `CODE0_LOG.md`._
+3. **MongoDB model development** — _Record actual task, prompt, suggestion, verification, and outcome in `CODE0_LOG.md`._
+4. **Debugging and validation** — _Record actual task, prompt, suggestion, verification, and outcome in `CODE0_LOG.md`._
+5. **Code review and optimization** — _Record actual task, prompt, suggestion, verification, and outcome in `CODE0_LOG.md`._
