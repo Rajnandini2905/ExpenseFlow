@@ -295,16 +295,15 @@ Verified clean with Vite 6 (`2091 modules transformed`, code-split into `index`,
 
 ## Screenshots & Demo
 
-Add real screenshots captured from your running app (e.g., inside `docs/screenshots/`) and update the links below. *(Do not commit screenshots showing passwords, `.env` values, or private credentials.)*
+### Landing Page
 
-| View | Preview |
-| --- | --- |
-| Landing Page | _Add `docs/screenshots/landing.png`_ |
-| Login / Register | _Add `docs/screenshots/auth.png`_ |
-| Dashboard (INR `₹`) | _Add `docs/screenshots/dashboard.png`_ |
-| Transactions (Search & Filters) | _Add `docs/screenshots/transactions.png`_ |
-| Analytics (Recharts) | _Add `docs/screenshots/analytics.png`_ |
-| User Profile & Settings | _Add `docs/screenshots/profile.png`_ |
+![ExpenseFlow Landing Page](./docs/screenshots/landing.jpg)
+
+### Dashboard (Live MongoDB Atlas Data in INR `₹`)
+
+![ExpenseFlow Dashboard](./docs/screenshots/dashboard.jpg)
+
+*(You can add additional captures such as Transactions, Analytics, and Profile inside `docs/screenshots/` and link them here.)*
 
 ---
 
